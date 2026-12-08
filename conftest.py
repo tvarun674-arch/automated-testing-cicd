@@ -10,6 +10,9 @@ def driver():
         d=webdriver.Remote(command_executor='https://hub-cloud.browserstack.com/wd/hub',options=options)
     else:
         options.add_argument('-headless' if browser=='Firefox' else '--headless')
+        if browser != 'Firefox':
+            options.add_argument('--no-sandbox')
+            options.add_argument('--disable-dev-shm-usage')
         d={'Chrome':webdriver.Chrome,'Firefox':webdriver.Firefox,'Edge':webdriver.Edge}[browser](options=options)
     try: yield d
     finally: d.quit()
